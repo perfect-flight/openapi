@@ -9,23 +9,31 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
 ### Added
 - Todas as operações agora documentam a resposta `502`
   (`BadGatewayException`), devolvida quando um serviço do qual a API depende
   está temporariamente indisponível. Isso inclui a validação do token de
   acesso, que antes respondia `401` nesse caso.
-- Documentada a compressão automática de resposta (gzip/Brotli): basta o
-  cliente enviar `Accept-Encoding`, o que a maioria dos clientes HTTP já faz
-  por padrão.
+
+## [0.4.0] - 2026-10-14
+
+### Added
+- O parâmetro `filter` de `GET /applications` agora também aceita
+  `updatedAt`.
+
+## [0.3.0] - 2026-10-02
+
+### Added
 - `GET /applications` agora aceita o parâmetro `filter`, com filtros no
   formato `filter[<campo>][<operador>]=<valor>` (ex.:
   `filter[status][in]=active,in_analysis`) sobre `status`,
-  `applicationType`, `processedAt`, `createdAt`, `updatedAt` e
-  `season.crop`.
-- `GET /applications` agora documenta os parâmetros `order` (direção de
-  ordenação por `createdAt`, default `asc`) e `withBoundaries` (default
-  `true`; quando `false`, omite o campo `boundaries` de cada item de
-  `fields`, deixando listagens grandes mais leves).
+  `applicationType`, `processedAt`, `createdAt` e `season.crop`.
+
+## [0.2.0] - 2026-09-24
+
+### Added
 - `ApplicationDto` (`GET /applications`, `GET /applications/{applicationId}`)
   agora documenta diversos campos já retornados pela API e que faltavam na
   doc, entre eles `processedAt` e `lastReprocessedAt`, os campos de
@@ -91,13 +99,6 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
   (ou vazio) a API gera um default no formato `OS-{timestamp}`. A descrição
   agora também aponta onde obter um slug válido pré-existente
   (`GET /applications/{applicationId}.serviceOrder.slug`).
-- `FieldDto.boundaries` estava documentado como sempre presente; corrigido
-  para opcional, já que `GET /fields` pode omiti-lo (`withBoundaries=false`).
-  A descrição de `boundaries` em `FieldDto` e `FarmDto` agora deixa explícito
-  esse comportamento.
-- `ApplicationFieldDto.boundaries` estava documentado como sempre presente;
-  corrigido para opcional, já que `GET /applications` pode omiti-lo
-  (`withBoundaries=false`).
 - O `type` de cada item de `layers` (`ApplicationDto.layers`) estava
   documentado com um conjunto de valores e uma convenção de nomenclatura
   (`AppliedOverlap`) diferentes dos realmente usados pela API
@@ -113,6 +114,32 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 - `CreateProductDto.productId` estava documentado como opcional; corrigido
   para obrigatório, confirmado como regra de negócio (todo produto de
   cliente precisa estar vinculado a um produto do catálogo).
+
+## [0.1.0] - 2026-08-26
+
+### Added
+- `GET /applications` agora documenta os parâmetros `order` (direção de
+  ordenação por `createdAt`, default `asc`) e `withBoundaries` (default
+  `true`; quando `false`, omite o campo `boundaries` de cada item de
+  `fields`, deixando listagens grandes mais leves).
+
+### Fixed
+- `ApplicationFieldDto.boundaries` estava documentado como sempre presente;
+  corrigido para opcional, já que `GET /applications` pode omiti-lo
+  (`withBoundaries=false`).
+
+## [0.0.9] - 2026-08-05
+
+### Added
+- Documentada a compressão automática de resposta (gzip/Brotli): basta o
+  cliente enviar `Accept-Encoding`, o que a maioria dos clientes HTTP já faz
+  por padrão.
+
+### Fixed
+- `FieldDto.boundaries` estava documentado como sempre presente; corrigido
+  para opcional, já que `GET /fields` pode omiti-lo (`withBoundaries=false`).
+  A descrição de `boundaries` em `FieldDto` e `FarmDto` agora deixa explícito
+  esse comportamento.
 
 ## [0.0.8] - 2026-08-05
 
