@@ -10,6 +10,10 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ## [Unreleased]
 
 ### Added
+- Todas as operações agora documentam a resposta `502`
+  (`BadGatewayException`), devolvida quando um serviço do qual a API depende
+  está temporariamente indisponível. Isso inclui a validação do token de
+  acesso, que antes respondia `401` nesse caso.
 - Documentada a compressão automática de resposta (gzip/Brotli): basta o
   cliente enviar `Accept-Encoding`, o que a maioria dos clientes HTTP já faz
   por padrão.

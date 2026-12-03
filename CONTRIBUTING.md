@@ -55,7 +55,8 @@ Ao adicionar ou editar endpoints, siga os padrões já existentes:
   `x-pf-correlation-id` (na request e ecoado como header em cada response).
 - Respostas de erro padronizadas em todo endpoint: `401`
   (`UnauthorizedException`), `403` (`ForbiddenException`), `500`
-  (`InternalServerErrorException`), além das específicas (`400`, `404`, `422`).
+  (`InternalServerErrorException`), `502` (`BadGatewayException`), além das
+  específicas (`400`, `404`, `422`).
 - Schemas de exceção seguem o formato `{ error, message }`.
 - Reuse via `$ref: "#/components/schemas/..."`. Componentes comuns já existem:
   `CorrelationHeader`, `PageQueryParameter`, `PageSizeQueryParameter`,
