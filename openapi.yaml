@@ -5762,21 +5762,9 @@ components:
     CreateProductDto:
       type: object
       required:
-        - alias
         - productId
         - measurementUnit
       properties:
-        alias:
-          type: string
-          nullable: false
-          description: product alias
-          example: "My Product Example"
-        manufacturerName:
-          type: string
-          nullable: true
-          default: "Unknown"
-          description: name of the manufacturer of the product
-          example: "Manufacturer Example"
         productId:
           type: string
           format: uuid
@@ -5792,6 +5780,18 @@ components:
           $ref: "#/components/schemas/MeasurementUnitEnum"
         amount:
           $ref: "#/components/schemas/AmountDto"
+        stockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: current stock quantity. Omit or set to null for a product with no stock control.
+          example: 120
+        minStockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: minimum stock quantity before a restock alert. Only meaningful when stockQuantity is set.
+          example: 20
     CreateFieldDto:
       type: object
       required:
