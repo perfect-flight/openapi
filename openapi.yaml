@@ -5664,6 +5664,8 @@ components:
       example: "fe1e9d3c-18fa-4e31-86c1-38c33be1856c"
     CreatePreFlightDto:
       type: object
+      required:
+        - preFlightSeasonId
       properties:
         slug:
           type: string
@@ -5674,7 +5676,14 @@ components:
             to obtain a valid pre-existing slug instead of letting one be generated, read `serviceOrder.slug` from `GET /applications/{applicationId}`.
           example: "OS-1234567899"
         status:
-          $ref: "#/components/schemas/ServiceOrderStatusEnum"
+          allOf:
+            - $ref: "#/components/schemas/ServiceOrderStatusEnum"
+          default: waiting_job
+          description: service order status. Optional — if omitted, `waiting_job` is used.
+        hasTrack:
+          type: boolean
+          default: false
+          description: whether the pre flight has a carrier track. Optional — if omitted, `false` is used.
         observation:
           type: string
           nullable: true
