@@ -10,6 +10,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ## [Unreleased]
 
 ### Changed
+- `POST /pre-flight`: `boundaries` passa a ser obrigatório em cada item de
+  `preFlightField`. Sem ele, a API responde `400`.
 - `POST /pre-flight`: `preFlightSeasonId` passa a ser documentado como
   obrigatório. `status` é opcional e, se omitido, assume `waiting_job`.
 - `POST /pre-flight`: a descrição de `preFlightSeasonId` agora deixa claro que
