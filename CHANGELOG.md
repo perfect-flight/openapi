@@ -16,6 +16,14 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ### Added
 - `POST /pre-flight` agora documenta o campo opcional `hasTrack` (padrão
   `false`).
+- `POST /products` agora documenta os campos opcionais `stockQuantity` e
+  `minStockQuantity`.
+
+### Fixed
+- `POST /products` (cadastro de produto do cliente) não aceita mais `alias`
+  nem `manufacturerName` no corpo da requisição. Esses dois campos já eram
+  sempre substituídos pelos dados do produto do catálogo referenciado em
+  `productId`; o valor enviado nunca era usado.
 
 ## [0.5.0] - 2026-12-03
 
