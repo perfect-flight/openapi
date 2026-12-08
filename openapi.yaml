@@ -5693,7 +5693,7 @@ components:
           type: string
           format: uuid
           nullable: false
-          description: unique pre flight season identification
+          description: season of pre flight (the season's `id`)
           example: "134457d7-58d3-4247-9f67-3fa82b3a0535"
         preFlightPilot:
           type: array
