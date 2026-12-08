@@ -5820,6 +5820,7 @@ components:
       type: object
       required:
         - fieldId
+        - boundaries
       properties:
         fieldId:
           $ref: "#/components/schemas/FieldId"
