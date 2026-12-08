@@ -12,6 +12,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ### Changed
 - `POST /pre-flight`: `preFlightSeasonId` passa a ser documentado como
   obrigatório. `status` é opcional e, se omitido, assume `waiting_job`.
+- `POST /pre-flight`: a descrição de `preFlightSeasonId` agora deixa claro que
+  é o `id` da safra.
 
 ### Added
 - `POST /pre-flight` agora documenta o campo opcional `hasTrack` (padrão
