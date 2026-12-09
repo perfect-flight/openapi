@@ -9,19 +9,27 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
-### Changed
-- `POST /pre-flight`: `boundaries` passa a ser obrigatório em cada item de
-  `preFlightField`. Sem ele, a API responde `400`.
-- `POST /pre-flight`: `preFlightSeasonId` passa a ser documentado como
-  obrigatório. `status` é opcional e, se omitido, assume `waiting_job`.
-- `POST /pre-flight`: a descrição de `preFlightSeasonId` agora deixa claro que
-  é o `id` da safra.
+## [0.6.0] - 2026-12-09
 
 ### Added
 - `GET /applications/{applicationId}` agora aceita `withBoundaries`. Com
   `false`, a resposta vem sem as geometrias (`boundaries`), como na listagem.
-- `POST /pre-flight` agora documenta o campo opcional `hasTrack` (padrão
-  `false`).
+
+## [0.5.4] - 2026-12-08
+
+### Changed
+- `POST /pre-flight`: `boundaries` passa a ser obrigatório em cada item de
+  `preFlightField`. Sem ele, a API responde `400`.
+
+## [0.5.3] - 2026-12-08
+
+### Changed
+- `POST /pre-flight`: a descrição de `preFlightSeasonId` agora deixa claro que
+  é o `id` da safra.
+
+## [0.5.2] - 2026-12-08
+
+### Added
 - `POST /products` agora documenta os campos opcionais `stockQuantity` e
   `minStockQuantity`.
 
@@ -30,6 +38,16 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
   nem `manufacturerName` no corpo da requisição. Esses dois campos já eram
   sempre substituídos pelos dados do produto do catálogo referenciado em
   `productId`; o valor enviado nunca era usado.
+
+## [0.5.1] - 2026-12-08
+
+### Added
+- `POST /pre-flight` agora documenta o campo opcional `hasTrack` (padrão
+  `false`).
+
+### Changed
+- `POST /pre-flight`: `preFlightSeasonId` passa a ser documentado como
+  obrigatório. `status` é opcional e, se omitido, assume `waiting_job`.
 
 ## [0.5.0] - 2026-12-03
 
