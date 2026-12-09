@@ -1957,6 +1957,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PreFlightCreatedDto"
+        "400":
+          description: invalid request body (e.g. missing or empty preFlightField)
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreFlightValidationException"
         "401":
           description: unauthorized
           headers:
@@ -2117,6 +2129,25 @@ components:
           description: exception error message
           nullable: false
           example: Field ecafbb6f-c7b4-43d6-bf54-5f7dd98d8377 not found
+    PreFlightValidationException:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: bad_request_exception
+        message:
+          type: array
+          description: list of validation error messages
+          nullable: false
+          items:
+            type: string
+          example:
+            - preFlightField must contain at least 1 elements
     UnauthorizedException:
       type: object
       required:
