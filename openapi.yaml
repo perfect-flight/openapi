@@ -3355,7 +3355,7 @@ components:
           type: string
           format: wkt
           nullable: false
-          description: application field boundaries. Absent from GET /applications and GET /applications/{applicationId} responses when withBoundaries=false was passed.
+          description: application field boundaries. Absent when the request passes withBoundaries=false.
           example: "POLYGON ((-64.8000009 -6.7046461,-55.2000008 -10.0284011,-63.3600009 -15.6419963,-64.8000009 -6.7046461))"
         area:
           type: number
