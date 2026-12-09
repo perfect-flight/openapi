@@ -1846,6 +1846,13 @@ paths:
       summary: search application by id
       tags:
         - application
+      parameters:
+        - name: withBoundaries
+          in: query
+          description: when false, omits the boundaries of the application's fields, farms, restriction fields and flight track, reducing the response size for applications with many fields
+          required: false
+          schema:
+            $ref: "#/components/schemas/WithBoundariesQueryParameter"
       responses:
         "200":
           description: successful application search
@@ -3348,7 +3355,7 @@ components:
           type: string
           format: wkt
           nullable: false
-          description: application field boundaries. Absent from GET /applications list responses when withBoundaries=false was passed.
+          description: application field boundaries. Absent from GET /applications and GET /applications/{applicationId} responses when withBoundaries=false was passed.
           example: "POLYGON ((-64.8000009 -6.7046461,-55.2000008 -10.0284011,-63.3600009 -15.6419963,-64.8000009 -6.7046461))"
         area:
           type: number
