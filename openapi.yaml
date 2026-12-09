@@ -1937,7 +1937,10 @@ paths:
           $ref: "#/components/schemas/CorrelationHeader"
     post:
       operationId: createPreFlight
-      description: create a new pre flight
+      description: |-
+        create a new pre flight
+
+        the pilot lap map and the service order thumbnail are generated asynchronously after the pre flight is created, so they may not be available right after the response.
       summary: create a new pre flight
       tags:
         - pre flight
@@ -5673,6 +5676,7 @@ components:
       type: object
       required:
         - preFlightSeasonId
+        - preFlightField
       properties:
         slug:
           type: string
@@ -5725,9 +5729,9 @@ components:
             $ref: "#/components/schemas/TractorId"
         preFlightField:
           type: array
-          minItems: 0
+          minItems: 1
           uniqueItems: true
-          description: fields of pre flight
+          description: fields of pre flight. At least one field is required
           items:
             $ref: "#/components/schemas/CreatePreFlightFieldDto"
         preFlightProduct:

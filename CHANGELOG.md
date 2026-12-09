@@ -9,6 +9,12 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+### Changed
+- `POST /pre-flight`: `preFlightField` passa a ser obrigatório e deve ter ao
+  menos um talhão. Sem ele, a API responde `400`.
+- `POST /pre-flight`: o mapa de colo e a miniatura da ordem de serviço agora
+  são gerados automaticamente após a criação, de forma assíncrona.
+
 ## [0.6.0] - 2026-12-09
 
 ### Added
