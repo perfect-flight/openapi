@@ -18,6 +18,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
   é o `id` da safra.
 
 ### Added
+- `GET /applications/{applicationId}` agora aceita `withBoundaries`. Com
+  `false`, a resposta vem sem as geometrias (`boundaries`), como na listagem.
 - `POST /pre-flight` agora documenta o campo opcional `hasTrack` (padrão
   `false`).
 - `POST /products` agora documenta os campos opcionais `stockQuantity` e
