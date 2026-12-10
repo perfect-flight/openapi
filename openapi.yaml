@@ -2278,6 +2278,16 @@ components:
         - tobacco
         - sesame
         - seed_corn
+        - okra
+        - cassava
+        - tomato
+        - mg4_forage
+        - mg12_forage
+        - buffel_forage
+        - paiaguas_forage
+        - massai_forage
+        - miyagi_forage
+        - brachiaria_ruziziensis
     ProductClassTypeEnum:
       type: string
       description: product class type
@@ -2615,6 +2625,10 @@ components:
         - under_height_out_of_range_warning
         - over_flow_rate_out_of_range_warning
         - under_flow_rate_out_of_range_warning
+        - restriction_overlap_warning
+        - restriction_buffer_overlap_warning
+        - insufficient_product_stock_warning
+        - swath_width_out_of_range_warning
     ApplicationInspectionStatusEnum:
       type: string
       description: application inspection status
@@ -2623,6 +2637,7 @@ components:
         - not_inspected
         - inspected
         - auto_inspected
+        - expired
     ApplicationInspectionReasonEnum:
       type: string
       description: application inspection reason
@@ -4741,6 +4756,12 @@ components:
           nullable: true
           description: application inspection observation
           example: my application inspection comments
+        inspectionExpiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: timestamp in RFC 3339 format (UTC) after which a pending inspection expires and `inspectionStatus` becomes `expired`. `null` when no inspection is pending.
+          example: 2024-06-11T22:52:44.903Z
         deletedObservation:
           type: string
           nullable: true
@@ -5530,6 +5551,18 @@ components:
           $ref: "#/components/schemas/ProductColorBandEnum"
         measurementUnit:
           $ref: "#/components/schemas/MeasurementUnitEnum"
+        stockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: quantity in stock, in `measurementUnit`. `null` when stock is not tracked for this product.
+          example: 120
+        minStockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: minimum stock quantity, in `measurementUnit`. `null` when not set.
+          example: 20
         createdAt:
           type: string
           format: date-time
@@ -5593,6 +5626,18 @@ components:
           $ref: "#/components/schemas/ProductColorBandEnum"
         measurementUnit:
           $ref: "#/components/schemas/MeasurementUnitEnum"
+        stockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: quantity in stock, in `measurementUnit`. `null` when stock is not tracked for this product.
+          example: 120
+        minStockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: minimum stock quantity, in `measurementUnit`. `null` when not set.
+          example: 20
         createdAt:
           type: string
           format: date-time
@@ -5898,12 +5943,22 @@ components:
           $ref: "#/components/schemas/RestrictionFieldId"
         warningDistance:
           type: number
-          default: 0
+          minimum: 0
           example: 32.54
           description: |-
             distance in meters from the restriction field to the application field.
 
             this distance is used to generate a warning when the vehicle is within this distance from the restriction field.
+
+            when omitted, the value registered on the restriction field is used.
+        droneWarningDistance:
+          type: number
+          minimum: 0
+          example: 20
+          description: |-
+            same as `warningDistance`, in meters, applied to drone operations.
+
+            when omitted, the value registered on the restriction field is used.
     PreFlightCreatedDto:
       type: object
       required:
