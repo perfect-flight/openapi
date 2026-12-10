@@ -9,6 +9,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-10
+
 ### Added
 - `GET /products` e `POST /products`: a resposta agora documenta
   `stockQuantity` e `minStockQuantity`.
