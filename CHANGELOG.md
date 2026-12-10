@@ -9,6 +9,28 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+### Added
+- `GET /products` e `POST /products`: a resposta agora documenta
+  `stockQuantity` e `minStockQuantity`.
+- `GET /applications` e `GET /applications/{applicationId}`: a resposta agora
+  documenta `inspectionExpiresAt`, e `inspectionStatus` pode valer `expired`
+  quando a inspeção não é feita no prazo.
+- `inspectionFlags` agora lista os alertas `restriction_overlap_warning`,
+  `restriction_buffer_overlap_warning`, `insufficient_product_stock_warning`
+  e `swath_width_out_of_range_warning`.
+- A lista de culturas (`crop`) agora inclui `okra`, `cassava`, `tomato`,
+  `mg4_forage`, `mg12_forage`, `buffel_forage`, `paiaguas_forage`,
+  `massai_forage`, `miyagi_forage` e `brachiaria_ruziziensis`.
+- `POST /pre-flight`: `preFlightRestrictionField` agora documenta
+  `droneWarningDistance`, a distância de alerta para operações com drone.
+
+### Fixed
+- `POST /pre-flight`: `warningDistance` não tem padrão `0`. Se omitido, vale a
+  distância cadastrada na área de restrição. Valores negativos são recusados
+  com `400`.
+
+## [0.6.1] - 2026-12-10
+
 ### Changed
 - `POST /pre-flight`: `preFlightField` passa a ser obrigatório e deve ter ao
   menos um talhão. Sem ele, a API responde `400`.
