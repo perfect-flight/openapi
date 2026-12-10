@@ -1937,7 +1937,10 @@ paths:
           $ref: "#/components/schemas/CorrelationHeader"
     post:
       operationId: createPreFlight
-      description: create a new pre flight
+      description: |-
+        create a new pre flight
+
+        the pilot lap map and the service order thumbnail are generated asynchronously after the pre flight is created, so they may not be available right after the response.
       summary: create a new pre flight
       tags:
         - pre flight
@@ -1954,6 +1957,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PreFlightCreatedDto"
+        "400":
+          description: invalid request body (e.g. missing or empty preFlightField)
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreFlightValidationException"
         "401":
           description: unauthorized
           headers:
@@ -2114,6 +2129,25 @@ components:
           description: exception error message
           nullable: false
           example: Field ecafbb6f-c7b4-43d6-bf54-5f7dd98d8377 not found
+    PreFlightValidationException:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: bad_request_exception
+        message:
+          type: array
+          description: list of validation error messages
+          nullable: false
+          items:
+            type: string
+          example:
+            - preFlightField must contain at least 1 elements
     UnauthorizedException:
       type: object
       required:
@@ -5673,6 +5707,7 @@ components:
       type: object
       required:
         - preFlightSeasonId
+        - preFlightField
       properties:
         slug:
           type: string
@@ -5725,9 +5760,9 @@ components:
             $ref: "#/components/schemas/TractorId"
         preFlightField:
           type: array
-          minItems: 0
+          minItems: 1
           uniqueItems: true
-          description: fields of pre flight
+          description: fields of pre flight. At least one field is required
           items:
             $ref: "#/components/schemas/CreatePreFlightFieldDto"
         preFlightProduct:
