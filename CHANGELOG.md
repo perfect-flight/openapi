@@ -10,6 +10,13 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ## [Unreleased]
 
 ### Added
+- `PUT /seasons/{seasonId}` e `PUT /products/{customerProductId}`: atualizam
+  safras e produtos. Só os campos enviados são alterados.
+- `POST /aerial-companies`, `PUT /aerial-companies/{aerialCompanyId}` e
+  `POST /aerial-companies/{aerialCompanyId}/pilots`: cadastram e atualizam
+  provedores de serviços e criam pilotos.
+- `POST /operational-services` e `PUT /operational-services/{operationalServiceId}`:
+  cadastram e atualizam serviços.
 - `GET /products` e `POST /products`: a resposta agora documenta
   `stockQuantity` e `minStockQuantity`.
 - `GET /applications` e `GET /applications/{applicationId}`: a resposta agora
