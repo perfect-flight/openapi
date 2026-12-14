@@ -42,6 +42,8 @@ tags:
     description: Pilots operating the vehicles
   - name: suggested products
     description: Suggested products catalog
+  - name: restriction field
+    description: Areas where product must not be applied, used in pre-flight warnings
   - name: pre flight
     description: Pre-flight service orders
 paths:
@@ -1928,6 +1930,181 @@ paths:
                 $ref: "#/components/schemas/BadGatewayException"
       security:
         - auth: []
+  /restriction-fields:
+    parameters:
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+    get:
+      operationId: searchRestrictionFields
+      description: search all restriction fields of the customer. Use the returned `id` as `restrictionFieldId` in `preFlightRestrictionField` of `POST /pre-flight`
+      summary: search all restriction fields
+      responses:
+        "200":
+          description: successful restriction field search
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                type: array
+                description: all restriction fields of the customer, not paginated
+                items:
+                  $ref: "#/components/schemas/RestrictionFieldDto"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+      tags:
+        - restriction field
+      security:
+        - auth: []
+  /restriction-fields/{restrictionFieldId}:
+    get:
+      operationId: getRestrictionField
+      description: search restriction field by id
+      summary: search restriction field by id
+      tags:
+        - restriction field
+      responses:
+        "200":
+          description: successful restriction field search
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RestrictionFieldDto"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "404":
+          description: restriction field not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RestrictionFieldNotFoundException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+      security:
+        - auth: []
+    parameters:
+      - name: restrictionFieldId
+        in: path
+        description: unique restriction field identification
+        example: d902bd61-6b7f-451e-970c-4576d1fbb238
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
   /pre-flight:
     parameters:
       - name: x-pf-correlation-id
@@ -2129,6 +2306,23 @@ components:
           description: exception error message
           nullable: false
           example: Field ecafbb6f-c7b4-43d6-bf54-5f7dd98d8377 not found
+    RestrictionFieldNotFoundException:
+      description: restriction field not found
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: not_found_exception
+        message:
+          type: string
+          description: exception error message
+          nullable: false
+          example: Restriction Field d902bd61-6b7f-451e-970c-4576d1fbb238 not found
     PreFlightValidationException:
       type: object
       required:
@@ -4220,6 +4414,7 @@ components:
         - type
         - boundaries
         - warningDistance
+        - droneWarningDistance
         - area
         - createdAt
       properties:
@@ -4248,6 +4443,12 @@ components:
           nullable: false
           description: distance in meters from the restriction field to the application field used to generate a warning
           example: 32.54
+        droneWarningDistance:
+          type: number
+          format: double
+          nullable: false
+          description: same as `warningDistance`, in meters, applied to drone operations
+          example: 20
         area:
           type: number
           format: double
