@@ -5736,12 +5736,6 @@ components:
       nullable: false
       description: unique vehicle identification
       example: "54e5221c-8a04-4f86-a558-d85b9210f0c9"
-    TractorId:
-      type: string
-      format: uuid
-      nullable: false
-      description: unique tractor identification
-      example: "771bc011-22b9-439a-b0b4-0e7ffe3cc93e"
     SeasonId:
       type: string
       format: uuid
@@ -5796,13 +5790,6 @@ components:
           description: vehicles of pre flight
           items:
             $ref: "#/components/schemas/VehicleId"
-        preFlightTractor:
-          type: array
-          minItems: 0
-          uniqueItems: true
-          description: tractors of pre flight
-          items:
-            $ref: "#/components/schemas/TractorId"
         preFlightField:
           type: array
           minItems: 1

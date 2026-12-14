@@ -9,6 +9,10 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+### Fixed
+- `POST /pre-flight`: `preFlightTractor` saiu da documentação. O campo não
+  existe na API e era ignorado.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added
