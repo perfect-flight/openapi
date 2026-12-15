@@ -2826,6 +2826,7 @@ components:
       example: hydrography
       enum:
         - neighboring_property
+        - neighboring_crop
         - apps_and_native_vegetation
         - hydrography
         - animal_breeding
@@ -2835,6 +2836,8 @@ components:
         - apiaries
         - power_lines
         - roads_and_railways
+        - airports
+        - experimental_area
         - airports
         - experimental_area
     ApplicationInspectionFlagEnum:

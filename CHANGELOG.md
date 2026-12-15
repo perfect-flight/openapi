@@ -18,6 +18,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 - As áreas de restrição agora documentam `droneWarningDistance`, também em
   `restrictionFields` de `GET /applications` e
   `GET /applications/{applicationId}`.
+- O `type` das áreas de restrição agora lista `neighboring_crop`, `airports`
+  e `experimental_area`.
 
 ### Fixed
 - `POST /pre-flight`: `preFlightTractor` saiu da documentação. O campo não
