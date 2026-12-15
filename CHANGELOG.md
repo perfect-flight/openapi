@@ -9,6 +9,22 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+### Added
+- `GET /restriction-fields` e `GET /restriction-fields/{restrictionFieldId}`:
+  consultam as áreas de restrição do cliente. O `id` devolvido é o
+  `restrictionFieldId` de `preFlightRestrictionField` no `POST /pre-flight`.
+  A listagem é paginada (`page`, `pageSize` até 100) e aceita
+  `withBoundaries=false` para vir sem as geometrias.
+- As áreas de restrição agora documentam `droneWarningDistance`, também em
+  `restrictionFields` de `GET /applications` e
+  `GET /applications/{applicationId}`.
+- O `type` das áreas de restrição agora lista `neighboring_crop`, `airports`
+  e `experimental_area`.
+
+### Fixed
+- `POST /pre-flight`: `preFlightTractor` saiu da documentação. O campo não
+  existe na API e era ignorado.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added
