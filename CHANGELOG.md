@@ -13,6 +13,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 - `GET /restriction-fields` e `GET /restriction-fields/{restrictionFieldId}`:
   consultam as áreas de restrição do cliente. O `id` devolvido é o
   `restrictionFieldId` de `preFlightRestrictionField` no `POST /pre-flight`.
+  A listagem é paginada (`page`, `pageSize` até 100) e aceita
+  `withBoundaries=false` para vir sem as geometrias.
 - As áreas de restrição agora documentam `droneWarningDistance`, também em
   `restrictionFields` de `GET /applications` e
   `GET /applications/{applicationId}`.

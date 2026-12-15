@@ -1953,10 +1953,22 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                description: all restriction fields of the customer, not paginated
-                items:
-                  $ref: "#/components/schemas/RestrictionFieldDto"
+                type: object
+                description: paginated restriction field search result
+                required:
+                  - restrictionFields
+                  - total
+                properties:
+                  restrictionFields:
+                    type: array
+                    description: matched restriction fields, paginated
+                    items:
+                      $ref: "#/components/schemas/RestrictionFieldDto"
+                  total:
+                    type: integer
+                    nullable: false
+                    description: total count of restriction fields of the customer, ignoring pagination
+                    example: 2
         "401":
           description: unauthorized
           headers:
@@ -2005,6 +2017,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BadGatewayException"
+      parameters:
+        - name: page
+          in: query
+          description: current page number
+          required: false
+          schema:
+            $ref: "#/components/schemas/PageQueryParameter"
+        - name: pageSize
+          in: query
+          description: number of restriction fields per page, from 1 to 100
+          required: false
+          schema:
+            $ref: "#/components/schemas/PageSizeQueryParameter"
+        - name: withBoundaries
+          in: query
+          description: when false, omits the boundaries field of each restriction field, reducing query and response size for customers with many or large restriction fields
+          required: false
+          schema:
+            $ref: "#/components/schemas/WithBoundariesQueryParameter"
       tags:
         - restriction field
       security:
@@ -4412,7 +4443,6 @@ components:
         - id
         - name
         - type
-        - boundaries
         - warningDistance
         - droneWarningDistance
         - area
@@ -4435,7 +4465,7 @@ components:
           type: string
           format: wkt
           nullable: false
-          description: object in wkt format that represents the georeferencing of the restriction field
+          description: object in wkt format that represents the georeferencing of the restriction field. Absent when withBoundaries=false was passed to GET /restriction-fields, GET /applications or GET /applications/{applicationId}.
           example: "POLYGON ((-56.1736668 -15.5591935,-56.1731188 -15.5592036,-56.1731971 -15.5595204,-56.1737295 -15.5594852,-56.1736668 -15.5591935))"
         warningDistance:
           type: number
