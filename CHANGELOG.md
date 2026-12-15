@@ -9,6 +9,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
 ### Added
 - `GET /restriction-fields` e `GET /restriction-fields/{restrictionFieldId}`:
   consultam as áreas de restrição do cliente. O `id` devolvido é o
