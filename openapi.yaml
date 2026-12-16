@@ -905,7 +905,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/FarmCreatedDto"
         "400":
-          description: farm already exists
+          description: |-
+            farm already exists, or the namespace differs from the one already used by the farms at the same level.
+
+            when the level already has farms, the error message informs the expected namespace.
           headers:
             x-pf-correlation-id:
               required: true
@@ -916,6 +919,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/FarmAlreadyExistsException"
+              examples:
+                farmAlreadyExists:
+                  summary: farm already exists
+                  value:
+                    error: bad_request_exception
+                    message: Farm My Farm with namespace Farms on parent farm bfc780ae-3873-4caf-92d3-9b7ae4ea2a57 already exists
+                namespaceMismatch:
+                  summary: namespace differs from the one used at the same level
+                  value:
+                    error: bad_request_exception
+                    message: Namespace must be 'Fazenda' for farms at this level. Received 'Property'
         "401":
           description: unauthorized
           headers:
@@ -1068,12 +1082,12 @@ paths:
             $ref: "#/components/schemas/WithDeletedQueryParameter"
         - name: namespace
           in: query
-          description: farm namespace
+          description: type of the property (e.g. `Fazenda`). filters the farms by namespace
           required: false
           schema:
             type: string
             nullable: true
-            example: Farms
+            example: Fazenda
         - name: name
           in: query
           description: farm name
@@ -2253,7 +2267,7 @@ components:
           nullable: false
           example: Parent farm bfc780ae-3873-4caf-92d3-9b7ae4ea2a57 not found, so farm cannot be created
     FarmAlreadyExistsException:
-      description: farm already exists
+      description: farm already exists, or the namespace differs from the one already used by the farms at the same level
       type: object
       required:
         - error
@@ -2266,7 +2280,9 @@ components:
           example: bad_request_exception
         message:
           type: string
-          description: exception error message
+          description: |-
+            exception error message. when the farm already exists, it names the farm, its namespace and its parent farm.
+            when the namespace differs from the one used at the same level, it informs the expected namespace and the received one.
           nullable: false
           example: Farm My Farm with namespace Farms on parent farm bfc780ae-3873-4caf-92d3-9b7ae4ea2a57 already exists
     SeasonNotFoundException:
@@ -5618,8 +5634,11 @@ components:
         namespace:
           type: string
           nullable: false
-          description: group to which the farm belongs
-          example: Farms
+          description: |-
+            type of the property, such as `Fazenda`.
+
+            the namespace is required. when the level where the farm will be created (the root or the parent farm informed in `parentFarmId`) already has at least one farm, only the namespace used by it is accepted, otherwise the request fails with 400. when it is the first farm of the level, any value is accepted.
+          example: Fazenda
         parentFarmId:
           type: string
           format: uuid
@@ -5650,8 +5669,8 @@ components:
         namespace:
           type: string
           nullable: false
-          description: group to which the farm belongs
-          example: Farms
+          description: type of the property, such as `Fazenda`
+          example: Fazenda
         createdAt:
           type: string
           format: date-time
