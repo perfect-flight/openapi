@@ -919,6 +919,17 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/FarmAlreadyExistsException"
+              examples:
+                farmAlreadyExists:
+                  summary: farm already exists
+                  value:
+                    error: bad_request_exception
+                    message: Farm My Farm with namespace Farms on parent farm bfc780ae-3873-4caf-92d3-9b7ae4ea2a57 already exists
+                namespaceMismatch:
+                  summary: namespace differs from the one used at the same level
+                  value:
+                    error: bad_request_exception
+                    message: Namespace must be 'Fazenda' for farms at this level. Received 'Property'
         "401":
           description: unauthorized
           headers:
@@ -2256,7 +2267,7 @@ components:
           nullable: false
           example: Parent farm bfc780ae-3873-4caf-92d3-9b7ae4ea2a57 not found, so farm cannot be created
     FarmAlreadyExistsException:
-      description: farm already exists
+      description: farm already exists, or the namespace differs from the one already used by the farms at the same level
       type: object
       required:
         - error
@@ -2269,7 +2280,9 @@ components:
           example: bad_request_exception
         message:
           type: string
-          description: exception error message
+          description: |-
+            exception error message. when the farm already exists, it names the farm, its namespace and its parent farm.
+            when the namespace differs from the one used at the same level, it informs the expected namespace and the received one.
           nullable: false
           example: Farm My Farm with namespace Farms on parent farm bfc780ae-3873-4caf-92d3-9b7ae4ea2a57 already exists
     SeasonNotFoundException:
