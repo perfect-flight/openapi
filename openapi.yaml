@@ -6875,6 +6875,37 @@ components:
           minimum: 0
           description: minimum stock quantity before a restock alert
           example: 20
+        presets:
+          type: array
+          nullable: false
+          description: presets the product belongs to. The list replaces the current memberships; presets left out lose the product, and a preset left with no products is removed. Send an empty list to remove the product from all presets.
+          items:
+            $ref: "#/components/schemas/ProductPresetMembershipDto"
+    ProductPresetMembershipDto:
+      type: object
+      description: membership of a product in a preset. Send `presetId` to use an existing preset, or `name` to use the preset with that name, which is created if it does not exist.
+      required:
+        - dosage
+      properties:
+        presetId:
+          type: string
+          format: uuid
+          nullable: false
+          description: unique preset identification. Takes precedence over `name`
+          example: 3ffa8c69-cc87-46b6-b824-e62feb97f237
+        name:
+          type: string
+          nullable: false
+          maxLength: 255
+          description: preset name, case insensitive. Required when `presetId` is not sent
+          example: Soy – fungicide program
+        dosage:
+          type: number
+          format: double
+          nullable: false
+          minimum: 0
+          description: product dosage in the preset
+          example: 1.5
     CreatePilotDto:
       type: object
       required:
