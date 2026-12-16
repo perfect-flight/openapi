@@ -2412,6 +2412,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/NotFoundException"
+        "422":
+          description: a pilotId or vehicleId does not belong to the aerial company
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnprocessableEntityException"
         "409":
           description: conflict with an existing resource
           headers:
@@ -2723,7 +2735,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/OperationalServiceDto"
         "400":
-          description: invalid request body
+          description: invalid request body, empty name or name already used by another operational service of the customer
           headers:
             x-pf-correlation-id:
               required: true
@@ -6847,11 +6859,6 @@ components:
           nullable: true
           description: custom product code
           example: 946749
-        alias:
-          type: string
-          nullable: false
-          description: product alias
-          example: Product
         manufacturerName:
           type: string
           nullable: false
@@ -6862,7 +6869,7 @@ components:
         classType:
           $ref: "#/components/schemas/ProductClassTypeEnum"
         amount:
-          $ref: "#/components/schemas/AmountDto"
+          $ref: "#/components/schemas/UpdateAmountDto"
         stockQuantity:
           type: number
           nullable: true
@@ -6881,6 +6888,18 @@ components:
           description: presets the product belongs to. The list replaces the current memberships; presets left out lose the product, and a preset left with no products is removed. Send an empty list to remove the product from all presets.
           items:
             $ref: "#/components/schemas/ProductPresetMembershipDto"
+    UpdateAmountDto:
+      type: object
+      description: product cost; only the fields sent are changed
+      properties:
+        currency:
+          $ref: "#/components/schemas/CurrencyEnum"
+        value:
+          type: number
+          format: double
+          nullable: false
+          description: amount value. The cost changes only when this field is sent
+          example: 332.43
     ProductPresetMembershipDto:
       type: object
       description: membership of a product in a preset. Send `presetId` to use an existing preset, or `name` to use the preset with that name, which is created if it does not exist.
@@ -7117,7 +7136,7 @@ components:
             $ref: "#/components/schemas/CreatePilotDto"
         updatePilots:
           type: array
-          description: pilots to update
+          description: pilots to update. Every `pilotId` must belong to the aerial company
           items:
             $ref: "#/components/schemas/UpdateAerialCompanyPilotDto"
         createVehicles:
@@ -7127,7 +7146,7 @@ components:
             $ref: "#/components/schemas/CreateAerialCompanyVehicleDto"
         updateVehicles:
           type: array
-          description: vehicles to update
+          description: vehicles to update. Every `vehicleId` must belong to the aerial company
           items:
             $ref: "#/components/schemas/UpdateAerialCompanyVehicleDto"
     CreateOperationalServiceDto:
@@ -7155,7 +7174,7 @@ components:
         name:
           type: string
           nullable: false
-          description: operational service name
+          description: operational service name. Must not be empty or already used by another operational service of the customer
           example: Aerial Survey
         cost:
           type: number
