@@ -42,6 +42,8 @@ tags:
     description: Pilots operating the vehicles
   - name: suggested products
     description: Suggested products catalog
+  - name: restriction field
+    description: Areas where product must not be applied, used in pre-flight warnings
   - name: pre flight
     description: Pre-flight service orders
   - name: aerial company
@@ -2031,6 +2033,212 @@ paths:
                 $ref: "#/components/schemas/BadGatewayException"
       security:
         - auth: []
+  /restriction-fields:
+    parameters:
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+    get:
+      operationId: searchRestrictionFields
+      description: search all restriction fields of the customer. Use the returned `id` as `restrictionFieldId` in `preFlightRestrictionField` of `POST /pre-flight`
+      summary: search all restriction fields
+      responses:
+        "200":
+          description: successful restriction field search
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                type: object
+                description: paginated restriction field search result
+                required:
+                  - restrictionFields
+                  - total
+                properties:
+                  restrictionFields:
+                    type: array
+                    description: matched restriction fields, paginated
+                    items:
+                      $ref: "#/components/schemas/RestrictionFieldDto"
+                  total:
+                    type: integer
+                    nullable: false
+                    description: total count of restriction fields of the customer, ignoring pagination
+                    example: 2
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+      parameters:
+        - name: page
+          in: query
+          description: current page number
+          required: false
+          schema:
+            $ref: "#/components/schemas/PageQueryParameter"
+        - name: pageSize
+          in: query
+          description: number of restriction fields per page, from 1 to 100
+          required: false
+          schema:
+            $ref: "#/components/schemas/PageSizeQueryParameter"
+        - name: withBoundaries
+          in: query
+          description: when false, omits the boundaries field of each restriction field, reducing query and response size for customers with many or large restriction fields
+          required: false
+          schema:
+            $ref: "#/components/schemas/WithBoundariesQueryParameter"
+      tags:
+        - restriction field
+      security:
+        - auth: []
+  /restriction-fields/{restrictionFieldId}:
+    get:
+      operationId: getRestrictionField
+      description: search restriction field by id
+      summary: search restriction field by id
+      tags:
+        - restriction field
+      responses:
+        "200":
+          description: successful restriction field search
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RestrictionFieldDto"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "404":
+          description: restriction field not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RestrictionFieldNotFoundException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+      security:
+        - auth: []
+    parameters:
+      - name: restrictionFieldId
+        in: path
+        description: unique restriction field identification
+        example: d902bd61-6b7f-451e-970c-4576d1fbb238
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
   /pre-flight:
     parameters:
       - name: x-pf-correlation-id
@@ -2924,6 +3132,23 @@ components:
           description: exception error message
           nullable: false
           example: Field ecafbb6f-c7b4-43d6-bf54-5f7dd98d8377 not found
+    RestrictionFieldNotFoundException:
+      description: restriction field not found
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: not_found_exception
+        message:
+          type: string
+          description: exception error message
+          nullable: false
+          example: Restriction Field d902bd61-6b7f-451e-970c-4576d1fbb238 not found
     PreFlightValidationException:
       type: object
       required:
@@ -3396,6 +3621,7 @@ components:
       example: hydrography
       enum:
         - neighboring_property
+        - neighboring_crop
         - apps_and_native_vegetation
         - hydrography
         - animal_breeding
@@ -3405,6 +3631,8 @@ components:
         - apiaries
         - power_lines
         - roads_and_railways
+        - airports
+        - experimental_area
         - airports
         - experimental_area
     ApplicationInspectionFlagEnum:
@@ -5013,8 +5241,8 @@ components:
         - id
         - name
         - type
-        - boundaries
         - warningDistance
+        - droneWarningDistance
         - area
         - createdAt
       properties:
@@ -5035,7 +5263,7 @@ components:
           type: string
           format: wkt
           nullable: false
-          description: object in wkt format that represents the georeferencing of the restriction field
+          description: object in wkt format that represents the georeferencing of the restriction field. Absent when withBoundaries=false was passed to GET /restriction-fields, GET /applications or GET /applications/{applicationId}.
           example: "POLYGON ((-56.1736668 -15.5591935,-56.1731188 -15.5592036,-56.1731971 -15.5595204,-56.1737295 -15.5594852,-56.1736668 -15.5591935))"
         warningDistance:
           type: number
@@ -5043,6 +5271,12 @@ components:
           nullable: false
           description: distance in meters from the restriction field to the application field used to generate a warning
           example: 32.54
+        droneWarningDistance:
+          type: number
+          format: double
+          nullable: false
+          description: same as `warningDistance`, in meters, applied to drone operations
+          example: 20
         area:
           type: number
           format: double
@@ -6531,12 +6765,6 @@ components:
       nullable: false
       description: unique vehicle identification
       example: "54e5221c-8a04-4f86-a558-d85b9210f0c9"
-    TractorId:
-      type: string
-      format: uuid
-      nullable: false
-      description: unique tractor identification
-      example: "771bc011-22b9-439a-b0b4-0e7ffe3cc93e"
     SeasonId:
       type: string
       format: uuid
@@ -6591,13 +6819,6 @@ components:
           description: vehicles of pre flight
           items:
             $ref: "#/components/schemas/VehicleId"
-        preFlightTractor:
-          type: array
-          minItems: 0
-          uniqueItems: true
-          description: tractors of pre flight
-          items:
-            $ref: "#/components/schemas/TractorId"
         preFlightField:
           type: array
           minItems: 1
