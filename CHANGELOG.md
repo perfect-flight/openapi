@@ -21,6 +21,10 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 - O `type` das áreas de restrição agora lista `neighboring_crop`, `airports`
   e `experimental_area`.
 
+### Removed
+- `POST /pre-flight`: `status` saiu da documentação. Uma ordem de serviço nova
+  sempre começa como `waiting_job`, e o campo é ignorado se enviado.
+
 ### Fixed
 - `POST /pre-flight`: `preFlightTractor` saiu da documentação. O campo não
   existe na API e era ignorado.
