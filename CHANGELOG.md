@@ -28,6 +28,13 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 - O `type` das áreas de restrição agora lista `neighboring_crop`, `airports`
   e `experimental_area`.
 
+### Changed
+- `POST /farms`: quando o nível onde a fazenda será criada (a raiz ou a fazenda
+  pai em `parentFarmId`) já tem fazendas, só é aceito o `namespace` que elas já
+  usam; outro valor responde 400 com o namespace esperado. A primeira fazenda
+  do nível aceita qualquer valor. O campo `namespace` agora é descrito como o
+  tipo da propriedade, com exemplo `Fazenda`.
+
 ### Fixed
 - `POST /pre-flight`: `preFlightTractor` saiu da documentação. O campo não
   existe na API e era ignorado.
