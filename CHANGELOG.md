@@ -35,6 +35,10 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
   do nível aceita qualquer valor. O campo `namespace` agora é descrito como o
   tipo da propriedade, com exemplo `Fazenda`.
 
+### Removed
+- `POST /pre-flight`: `status` saiu da documentação. Uma ordem de serviço nova
+  sempre começa como `waiting_job`, e o campo é ignorado se enviado.
+
 ### Fixed
 - `POST /pre-flight`: `preFlightTractor` saiu da documentação. O campo não
   existe na API e era ignorado.

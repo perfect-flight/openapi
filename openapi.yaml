@@ -6804,11 +6804,6 @@ components:
 
             to obtain a valid pre-existing slug instead of letting one be generated, read `serviceOrder.slug` from `GET /applications/{applicationId}`.
           example: "OS-1234567899"
-        status:
-          allOf:
-            - $ref: "#/components/schemas/ServiceOrderStatusEnum"
-          default: waiting_job
-          description: service order status. Optional — if omitted, `waiting_job` is used.
         hasTrack:
           type: boolean
           default: false
