@@ -46,6 +46,10 @@ tags:
     description: Areas where product must not be applied, used in pre-flight warnings
   - name: pre flight
     description: Pre-flight service orders
+  - name: aerial company
+    description: Aerial companies that operate the vehicles
+  - name: operational service
+    description: Operational services and their costs
 paths:
   /suggested-products:
     parameters:
@@ -864,6 +868,105 @@ paths:
                 $ref: "#/components/schemas/BadGatewayException"
       security:
         - auth: []
+    put:
+      operationId: updateSeason
+      description: update a season; only the fields sent are changed
+      summary: update a season; only the fields sent are changed
+      tags:
+        - season
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSeasonDto"
+      responses:
+        "200":
+          description: season was successfully updated
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeasonDto"
+        "400":
+          description: invalid request body
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: season not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeasonNotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
     parameters:
       - name: seasonId
         in: path
@@ -2247,6 +2350,698 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/CreatePreFlightDto"
+  /products/{customerProductId}:
+    put:
+      operationId: updateProduct
+      description: update a product; only the fields sent are changed
+      summary: update a product; only the fields sent are changed
+      tags:
+        - product
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductDto"
+      responses:
+        "200":
+          description: product was successfully updated
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductCreatedDto"
+        "400":
+          description: invalid request body
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: customerProductId
+        in: path
+        description: unique product identification
+        example: efae9cea-767f-4d28-a4e6-891ee7b0e998
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+  /aerial-companies:
+    post:
+      operationId: createAerialCompany
+      description: create a new aerial company with its pilots and vehicles
+      summary: create a new aerial company with its pilots and vehicles
+      tags:
+        - aerial company
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAerialCompanyDto"
+      responses:
+        "201":
+          description: aerial company was successfully created
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AerialCompanyDto"
+        "400":
+          description: invalid request body
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "409":
+          description: conflict with an existing resource
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConflictException"
+        "422":
+          description: a referenced resource does not exist
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnprocessableEntityException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+  /aerial-companies/{aerialCompanyId}:
+    put:
+      operationId: updateAerialCompany
+      description: update an aerial company; only the fields sent are changed. Pilots and vehicles can be created or updated through the same request
+      summary: update an aerial company; only the fields sent are changed. Pilots and vehicles can be created or updated through the same request
+      tags:
+        - aerial company
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAerialCompanyDto"
+      responses:
+        "200":
+          description: aerial company was successfully updated
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AerialCompanyDto"
+        "400":
+          description: invalid request body
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "422":
+          description: a pilotId or vehicleId does not belong to the aerial company
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnprocessableEntityException"
+        "409":
+          description: conflict with an existing resource
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConflictException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: aerialCompanyId
+        in: path
+        description: unique aerial company identification
+        example: 134457d7-58d3-4247-9f67-3fa82b3a0535
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+  /aerial-companies/{aerialCompanyId}/pilots:
+    post:
+      operationId: createAerialCompanyPilot
+      description: create a new pilot in an aerial company
+      summary: create a new pilot in an aerial company
+      tags:
+        - pilot
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePilotDto"
+      responses:
+        "201":
+          description: pilot was successfully created
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PilotDto"
+        "400":
+          description: invalid request body
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: aerialCompanyId
+        in: path
+        description: unique aerial company identification
+        example: 134457d7-58d3-4247-9f67-3fa82b3a0535
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+  /operational-services:
+    post:
+      operationId: createOperationalService
+      description: create a new operational service
+      summary: create a new operational service
+      tags:
+        - operational service
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOperationalServiceDto"
+      responses:
+        "201":
+          description: operational service was successfully created
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationalServiceDto"
+        "400":
+          description: invalid request body
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+  /operational-services/{operationalServiceId}:
+    put:
+      operationId: updateOperationalService
+      description: update an operational service; only the fields sent are changed
+      summary: update an operational service; only the fields sent are changed
+      tags:
+        - operational service
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOperationalServiceDto"
+      responses:
+        "200":
+          description: operational service was successfully updated
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationalServiceDto"
+        "400":
+          description: invalid request body, empty name or name already used by another operational service of the customer
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: operationalServiceId
+        in: path
+        description: unique operational service identification
+        example: 7c6b5a4f-3e2d-4c1b-9a8f-7d6c5b4a3f2e
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
 components:
   schemas:
     ParentFarmNotFoundException:
@@ -6209,6 +7004,426 @@ components:
           nullable: false
           description: service order identification. If `slug` was omitted in the request, this reflects the auto-generated value, in the form `OS-{timestamp}`.
           example: "OS-1234567899"
+    BadRequestException:
+      description: invalid request
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: bad_request_exception
+        message:
+          type: string
+          description: exception error message
+          nullable: false
+          example: Data to be updated are missing or invalid
+    NotFoundException:
+      description: resource not found
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: not_found_exception
+        message:
+          type: string
+          description: exception error message
+          nullable: false
+          example: Resource 3ffa8c69-cc87-46b6-b824-e62feb97f237 not found
+    ConflictException:
+      description: conflict with an existing resource
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: conflict_exception
+        message:
+          type: string
+          description: exception error message
+          nullable: false
+          example: Resource already exists
+    UnprocessableEntityException:
+      description: a referenced resource does not exist
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: exception error code
+          nullable: false
+          example: unprocessable_entity_exception
+        message:
+          type: string
+          description: exception error message
+          nullable: false
+          example: Vehicle model df209146-fb2c-47cc-92a8-18116016df2f not exists
+    UpdateSeasonDto:
+      type: object
+      description: fields to update; send at least one
+      properties:
+        startedIn:
+          type: string
+          format: date-time
+          nullable: false
+          description: timestamp in RFC 3339 format (UTC) in which the season was started
+          example: 2024-05-27T22:52:44.903Z
+        finishedIn:
+          type: string
+          format: date-time
+          nullable: false
+          description: timestamp in RFC 3339 format (UTC) in which the season was finished
+          example: 2024-05-27T22:52:44.903Z
+        crop:
+          $ref: "#/components/schemas/CropEnum"
+    UpdateProductDto:
+      type: object
+      description: fields to update; omitted fields are kept
+      properties:
+        code:
+          type: integer
+          nullable: true
+          description: custom product code
+          example: 946749
+        manufacturerName:
+          type: string
+          nullable: false
+          description: manufacturer name
+          example: Manufacturer
+        measurementUnit:
+          $ref: "#/components/schemas/MeasurementUnitEnum"
+        classType:
+          $ref: "#/components/schemas/ProductClassTypeEnum"
+        amount:
+          $ref: "#/components/schemas/UpdateAmountDto"
+        stockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: current stock quantity. Send null to turn stock control off, which also clears minStockQuantity.
+          example: 120
+        minStockQuantity:
+          type: number
+          nullable: true
+          minimum: 0
+          description: minimum stock quantity before a restock alert
+          example: 20
+        presets:
+          type: array
+          nullable: false
+          description: presets the product belongs to. The list replaces the current memberships; presets left out lose the product, and a preset left with no products is removed. Send an empty list to remove the product from all presets.
+          items:
+            $ref: "#/components/schemas/ProductPresetMembershipDto"
+    UpdateAmountDto:
+      type: object
+      description: product cost; only the fields sent are changed
+      properties:
+        currency:
+          $ref: "#/components/schemas/CurrencyEnum"
+        value:
+          type: number
+          format: double
+          nullable: false
+          description: amount value. The cost changes only when this field is sent
+          example: 332.43
+    ProductPresetMembershipDto:
+      type: object
+      description: membership of a product in a preset. Send `presetId` to use an existing preset, or `name` to use the preset with that name, which is created if it does not exist.
+      required:
+        - dosage
+      properties:
+        presetId:
+          type: string
+          format: uuid
+          nullable: false
+          description: unique preset identification. Takes precedence over `name`
+          example: 3ffa8c69-cc87-46b6-b824-e62feb97f237
+        name:
+          type: string
+          nullable: false
+          maxLength: 255
+          description: preset name, case insensitive. Required when `presetId` is not sent
+          example: Soy – fungicide program
+        dosage:
+          type: number
+          format: double
+          nullable: false
+          minimum: 0
+          description: product dosage in the preset
+          example: 1.5
+    CreatePilotDto:
+      type: object
+      required:
+        - name
+        - licenseId
+      properties:
+        name:
+          type: string
+          nullable: false
+          description: pilot name
+          example: John Due
+        licenseId:
+          type: string
+          nullable: false
+          description: identification of the pilot's license
+          example: "459439473"
+    CreateAerialCompanyVehicleDto:
+      type: object
+      required:
+        - name
+        - modelId
+        - type
+      properties:
+        name:
+          type: string
+          nullable: false
+          description: vehicle name
+          example: PT-FFG
+        type:
+          $ref: "#/components/schemas/VehicleTypeEnum"
+        pulverizerType:
+          $ref: "#/components/schemas/PulverizerTypeEnum"
+        idealHeight:
+          type: number
+          nullable: true
+          description: ideal application height for this vehicle
+          example: 3.5
+        idealSpeed:
+          type: number
+          nullable: true
+          minimum: 0
+          description: ideal application speed for this vehicle
+          example: 120.5
+        idealSwathWidth:
+          type: number
+          nullable: true
+          minimum: 0
+          description: ideal application swath width for this vehicle
+          example: 18
+        externalVehicleId:
+          type: string
+          nullable: true
+          description: identification of this vehicle on the linked DGPS cloud connector
+          example: "b4e5df6e-3b1a-4b4e-8f7f-9d6f7c6a5e4d"
+        connector:
+          $ref: "#/components/schemas/DgpsConnectorEnum"
+        modelId:
+          type: string
+          format: uuid
+          nullable: false
+          description: identification of the vehicle model
+          example: df209146-fb2c-47cc-92a8-18116016df2f
+    UpdateAerialCompanyVehicleDto:
+      type: object
+      required:
+        - vehicleId
+      properties:
+        vehicleId:
+          type: string
+          format: uuid
+          nullable: false
+          description: unique vehicle identification
+          example: 3ffa8c69-cc87-46b6-b824-e62feb97f237
+        name:
+          type: string
+          nullable: false
+          description: vehicle name
+          example: PT-FFG
+        type:
+          $ref: "#/components/schemas/VehicleTypeEnum"
+        pulverizerType:
+          $ref: "#/components/schemas/PulverizerTypeEnum"
+        idealHeight:
+          type: number
+          nullable: true
+          description: ideal application height for this vehicle
+          example: 3.5
+        idealSpeed:
+          type: number
+          nullable: true
+          minimum: 0
+          description: ideal application speed for this vehicle
+          example: 120.5
+        idealSwathWidth:
+          type: number
+          nullable: true
+          minimum: 0
+          description: ideal application swath width for this vehicle
+          example: 18
+        externalVehicleId:
+          type: string
+          nullable: true
+          description: identification of this vehicle on the linked DGPS cloud connector
+          example: "b4e5df6e-3b1a-4b4e-8f7f-9d6f7c6a5e4d"
+        connector:
+          $ref: "#/components/schemas/DgpsConnectorEnum"
+        modelId:
+          type: string
+          format: uuid
+          nullable: false
+          description: identification of the vehicle model
+          example: df209146-fb2c-47cc-92a8-18116016df2f
+    UpdateAerialCompanyPilotDto:
+      type: object
+      required:
+        - pilotId
+      properties:
+        pilotId:
+          type: string
+          format: uuid
+          nullable: false
+          description: unique pilot identification
+          example: 3ffa8c69-cc87-46b6-b824-e62feb97f237
+        name:
+          type: string
+          nullable: false
+          description: pilot name
+          example: John Due
+        licenseId:
+          type: string
+          nullable: false
+          description: identification of the pilot's license
+          example: "459439473"
+    CreateAerialCompanyDto:
+      type: object
+      required:
+        - name
+        - pilots
+        - vehicles
+      properties:
+        name:
+          type: string
+          nullable: false
+          description: aerial company name
+          example: Flight Company
+        documentNumber:
+          type: string
+          nullable: false
+          description: aerial company document number
+          example: 00.000.000/0000-00
+        state:
+          type: string
+          nullable: false
+          description: state where the aerial company is located
+          example: SP
+        city:
+          type: string
+          nullable: false
+          description: city where the aerial company is located
+          example: São Paulo
+        mapaRegistration:
+          type: string
+          nullable: false
+          description: aerial company registration number at MAPA
+          example: "123456"
+        pilots:
+          type: array
+          description: pilots of the aerial company
+          items:
+            $ref: "#/components/schemas/CreatePilotDto"
+        vehicles:
+          type: array
+          description: vehicles of the aerial company
+          items:
+            $ref: "#/components/schemas/CreateAerialCompanyVehicleDto"
+    UpdateAerialCompanyDto:
+      type: object
+      description: fields to update; omitted fields are kept
+      properties:
+        name:
+          type: string
+          nullable: false
+          description: aerial company name
+          example: Flight Company
+        documentNumber:
+          type: string
+          nullable: false
+          description: aerial company document number
+          example: 00.000.000/0000-00
+        state:
+          type: string
+          nullable: false
+          description: state where the aerial company is located
+          example: SP
+        city:
+          type: string
+          nullable: false
+          description: city where the aerial company is located
+          example: São Paulo
+        mapaRegistration:
+          type: string
+          nullable: false
+          description: aerial company registration number at MAPA
+          example: "123456"
+        createPilots:
+          type: array
+          description: pilots to create
+          items:
+            $ref: "#/components/schemas/CreatePilotDto"
+        updatePilots:
+          type: array
+          description: pilots to update. Every `pilotId` must belong to the aerial company
+          items:
+            $ref: "#/components/schemas/UpdateAerialCompanyPilotDto"
+        createVehicles:
+          type: array
+          description: vehicles to create
+          items:
+            $ref: "#/components/schemas/CreateAerialCompanyVehicleDto"
+        updateVehicles:
+          type: array
+          description: vehicles to update. Every `vehicleId` must belong to the aerial company
+          items:
+            $ref: "#/components/schemas/UpdateAerialCompanyVehicleDto"
+    CreateOperationalServiceDto:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          nullable: false
+          description: operational service name
+          example: Aerial Survey
+        cost:
+          type: number
+          format: double
+          nullable: true
+          description: operational service cost, in `currency`
+          example: 250.0
+        currency:
+          $ref: "#/components/schemas/CurrencyEnum"
+    UpdateOperationalServiceDto:
+      type: object
+      description: fields to update; send at least one
+      properties:
+        name:
+          type: string
+          nullable: false
+          description: operational service name. Must not be empty or already used by another operational service of the customer
+          example: Aerial Survey
+        cost:
+          type: number
+          format: double
+          nullable: true
+          description: operational service cost, in `currency`
+          example: 250.0
+        currency:
+          $ref: "#/components/schemas/CurrencyEnum"
   securitySchemes:
     auth:
       description: |
