@@ -10,6 +10,13 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ## [Unreleased]
 
 ### Added
+- `PUT /seasons/{seasonId}` e `PUT /products/{customerProductId}`: atualizam
+  safras e produtos. Só os campos enviados são alterados.
+- `POST /aerial-companies`, `PUT /aerial-companies/{aerialCompanyId}` e
+  `POST /aerial-companies/{aerialCompanyId}/pilots`: cadastram e atualizam
+  provedores de serviços e criam pilotos.
+- `POST /operational-services` e `PUT /operational-services/{operationalServiceId}`:
+  cadastram e atualizam serviços.
 - `GET /restriction-fields` e `GET /restriction-fields/{restrictionFieldId}`:
   consultam as áreas de restrição do cliente. O `id` devolvido é o
   `restrictionFieldId` de `preFlightRestrictionField` no `POST /pre-flight`.
@@ -20,6 +27,13 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
   `GET /applications/{applicationId}`.
 - O `type` das áreas de restrição agora lista `neighboring_crop`, `airports`
   e `experimental_area`.
+
+### Changed
+- `POST /farms`: quando o nível onde a fazenda será criada (a raiz ou a fazenda
+  pai em `parentFarmId`) já tem fazendas, só é aceito o `namespace` que elas já
+  usam; outro valor responde 400 com o namespace esperado. A primeira fazenda
+  do nível aceita qualquer valor. O campo `namespace` agora é descrito como o
+  tipo da propriedade, com exemplo `Fazenda`.
 
 ### Removed
 - `POST /pre-flight`: `status` saiu da documentação. Uma ordem de serviço nova
