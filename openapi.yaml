@@ -871,7 +871,7 @@ paths:
     put:
       operationId: updateSeason
       description: update a season; only the fields sent are changed
-      summary: update a season; only the fields sent are changed
+      summary: update a season
       tags:
         - season
       security:
@@ -2354,7 +2354,7 @@ paths:
     put:
       operationId: updateProduct
       description: update a product; only the fields sent are changed
-      summary: update a product; only the fields sent are changed
+      summary: update a product
       tags:
         - product
       security:
@@ -2464,11 +2464,395 @@ paths:
         required: false
         schema:
           $ref: "#/components/schemas/CorrelationHeader"
+  /product-presets:
+    get:
+      operationId: searchProductPresets
+      description: search all product presets, groups of products with dosages, ordered by name. The list is not paginated
+      summary: search all product presets
+      tags:
+        - product
+      security:
+        - auth: []
+      responses:
+        "200":
+          description: list of product presets
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductPresetDto"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    post:
+      operationId: createProductPreset
+      description: create a new product preset, a group of products with dosages. The name must be unique among the active presets
+      summary: create a new product preset
+      tags:
+        - product
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductPresetDto"
+      responses:
+        "201":
+          description: product preset was successfully created
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductPresetDto"
+        "400":
+          description: invalid request
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
+  /product-presets/{productPresetId}:
+    get:
+      operationId: searchProductPresetById
+      description: search product preset by id
+      summary: search product preset by id
+      tags:
+        - product
+      security:
+        - auth: []
+      responses:
+        "200":
+          description: product preset
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductPresetDto"
+        "400":
+          description: invalid request
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    put:
+      operationId: updateProductPreset
+      description: update a product preset; only the fields sent are changed. When `items` is sent, it replaces every product of the preset
+      summary: update a product preset
+      tags:
+        - product
+      security:
+        - auth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductPresetDto"
+      responses:
+        "200":
+          description: product preset was successfully updated
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductPresetDto"
+        "400":
+          description: invalid request
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadRequestException"
+        "404":
+          description: resource not found
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+        "401":
+          description: unauthorized
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedException"
+        "403":
+          description: forbidden
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForbiddenException"
+        "500":
+          description: internal server error
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorException"
+        "502":
+          description: bad gateway
+          headers:
+            x-pf-correlation-id:
+              required: true
+              description: correlation identifier between request and response
+              schema:
+                $ref: "#/components/schemas/CorrelationHeader"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BadGatewayException"
+    parameters:
+      - name: productPresetId
+        in: path
+        description: unique preset identification
+        example: 3ffa8c69-cc87-46b6-b824-e62feb97f237
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: x-pf-correlation-id
+        in: header
+        required: false
+        schema:
+          $ref: "#/components/schemas/CorrelationHeader"
   /aerial-companies:
     post:
       operationId: createAerialCompany
       description: create a new aerial company with its pilots and vehicles
-      summary: create a new aerial company with its pilots and vehicles
+      summary: create a new aerial company
       tags:
         - aerial company
       security:
@@ -2586,7 +2970,7 @@ paths:
     put:
       operationId: updateAerialCompany
       description: update an aerial company; only the fields sent are changed. Pilots and vehicles can be created or updated through the same request
-      summary: update an aerial company; only the fields sent are changed. Pilots and vehicles can be created or updated through the same request
+      summary: update an aerial company
       tags:
         - aerial company
       security:
@@ -2932,7 +3316,7 @@ paths:
     put:
       operationId: updateOperationalService
       description: update an operational service; only the fields sent are changed
-      summary: update an operational service; only the fields sent are changed
+      summary: update an operational service
       tags:
         - operational service
       security:
@@ -7135,6 +7519,102 @@ components:
           nullable: false
           description: amount value. The cost changes only when this field is sent
           example: 332.43
+    ProductPresetDto:
+      type: object
+      required:
+        - id
+        - name
+        - items
+      properties:
+        id:
+          type: string
+          format: uuid
+          nullable: false
+          description: unique preset identification
+          example: 3ffa8c69-cc87-46b6-b824-e62feb97f237
+        name:
+          type: string
+          nullable: false
+          maxLength: 255
+          description: preset name, unique among the active presets, case insensitive
+          example: Soy – fungicide program
+        items:
+          type: array
+          nullable: false
+          minItems: 1
+          description: products of the preset
+          items:
+            $ref: "#/components/schemas/ProductPresetItemDto"
+    ProductPresetItemDto:
+      type: object
+      required:
+        - dosage
+        - customerProduct
+      properties:
+        dosage:
+          type: number
+          format: double
+          nullable: false
+          minimum: 0
+          description: product dosage in the preset
+          example: 1.5
+        customerProduct:
+          $ref: "#/components/schemas/ProductDto"
+    ProductPresetItemInputDto:
+      type: object
+      required:
+        - customerProductId
+        - dosage
+      properties:
+        customerProductId:
+          type: string
+          format: uuid
+          nullable: false
+          description: unique product identification, the `id` returned by `GET /products`. Each product can be informed only once
+          example: efae9cea-767f-4d28-a4e6-891ee7b0e998
+        dosage:
+          type: number
+          format: double
+          nullable: false
+          minimum: 0
+          description: product dosage in the preset
+          example: 1.5
+    CreateProductPresetDto:
+      type: object
+      required:
+        - name
+        - items
+      properties:
+        name:
+          type: string
+          nullable: false
+          maxLength: 255
+          description: preset name, unique among the active presets, case insensitive
+          example: Soy – fungicide program
+        items:
+          type: array
+          nullable: false
+          minItems: 1
+          description: products of the preset
+          items:
+            $ref: "#/components/schemas/ProductPresetItemInputDto"
+    UpdateProductPresetDto:
+      type: object
+      description: fields to update; send at least one
+      properties:
+        name:
+          type: string
+          nullable: false
+          maxLength: 255
+          description: preset name, unique among the active presets, case insensitive
+          example: Soy – fungicide program
+        items:
+          type: array
+          nullable: false
+          minItems: 1
+          description: products of the preset. Replaces the whole list
+          items:
+            $ref: "#/components/schemas/ProductPresetItemInputDto"
     ProductPresetMembershipDto:
       type: object
       description: membership of a product in a preset. Send `presetId` to use an existing preset, or `name` to use the preset with that name, which is created if it does not exist.

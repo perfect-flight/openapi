@@ -10,6 +10,9 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ## [Unreleased]
 
 ### Added
+- `GET /product-presets`, `GET /product-presets/{productPresetId}`,
+  `POST /product-presets` e `PUT /product-presets/{productPresetId}`: consultam,
+  cadastram e atualizam manejos (grupos de produtos com doses).
 - `PUT /seasons/{seasonId}` e `PUT /products/{customerProductId}`: atualizam
   safras e produtos. Só os campos enviados são alterados.
 - `POST /aerial-companies`, `PUT /aerial-companies/{aerialCompanyId}` e
