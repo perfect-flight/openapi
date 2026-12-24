@@ -2643,7 +2643,7 @@ paths:
           $ref: "#/components/schemas/CorrelationHeader"
   /product-presets/{productPresetId}:
     get:
-      operationId: searchProductPresetById
+      operationId: getProductPreset
       description: search product preset by id
       summary: search product preset by id
       tags:
