@@ -9,6 +9,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
 ### Added
 - `PUT /seasons/{seasonId}` e `PUT /products/{customerProductId}`: atualizam
   safras e produtos. Só os campos enviados são alterados.
