@@ -5,7 +5,7 @@
   "main": "index.html",
   "scripts": {
     "lint": "npx @redocly/cli lint openapi.yaml",
-    "build": "npx @redocly/cli build-docs openapi.yaml -o index.html",
+    "build": "REDOCLY_TELEMETRY=off npx @redocly/cli build-docs openapi.yaml -o index.html",
     "diagrams": "mmdc -i diagrams/auth-sequence.mmd -o assets/auth-sequence.svg -b white -p puppeteer.config.json",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
