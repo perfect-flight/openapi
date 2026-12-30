@@ -10,6 +10,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 ## [Unreleased]
 
 ### Added
+- `totalFuelingTime` em cada `schedule` das aplicações: tempo total de
+  abastecimento, em segundos.
 - `GET /product-presets`, `GET /product-presets/{productPresetId}`,
   `POST /product-presets` e `PUT /product-presets/{productPresetId}`: consultam,
   cadastram e atualizam manejos (grupos de produtos com doses).
@@ -37,6 +39,10 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
   usam; outro valor responde 400 com o namespace esperado. A primeira fazenda
   do nível aceita qualquer valor. O campo `namespace` agora é descrito como o
   tipo da propriedade, com exemplo `Fazenda`.
+
+### Deprecated
+- `scheduleFlight[].totalFuelingTime`: use `totalFuelingTime` do `schedule`.
+  Voos novos ou reprocessados retornam `0`.
 
 ### Removed
 - `POST /pre-flight`: `status` saiu da documentação. Uma ordem de serviço nova
