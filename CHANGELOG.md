@@ -9,6 +9,8 @@ versões abaixo correspondem às tags de release (semver) criadas no merge à
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
 ### Added
 - `GET /product-presets`, `GET /product-presets/{productPresetId}`,
   `POST /product-presets` e `PUT /product-presets/{productPresetId}`: consultam,
