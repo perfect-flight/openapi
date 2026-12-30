@@ -5101,6 +5101,7 @@ components:
         - finishedIn
         - createdAt
         - totalFlightStopTime
+        - totalFuelingTime
         - totalAppliedOverlapArea
         - totalExternalAppliedArea
         - totalAppliedArea
@@ -5184,6 +5185,14 @@ components:
           nullable: false
           description: total flight stop time (in seconds) for this schedule
           example: 120
+        totalFuelingTime:
+          type: number
+          format: double
+          minimum: 0
+          nullable: false
+          readOnly: true
+          description: total fueling time (in seconds) for this schedule
+          example: 300
         totalAppliedOverlapArea:
           type: number
           format: double
@@ -5590,7 +5599,8 @@ components:
           format: double
           minimum: 0
           nullable: false
-          description: total fueling time (in seconds)
+          deprecated: true
+          description: total fueling time (in seconds). Deprecated, use totalFuelingTime of the application schedule
           example: 300
         totalOpenSprayTime:
           type: number
